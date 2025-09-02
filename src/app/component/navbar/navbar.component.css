@@ -1,0 +1,51 @@
+
+.active-link {
+    color: #ffcc9c !important;
+    background-color: #fffbdc6e !important; 
+    border-radius: 6px;
+    padding: 6px 12px;
+  }
+  
+  ul li .nav-link:hover {
+    background: rgba(255, 255, 255, 0.644);
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+  
+
+  /* Submenu animation */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  
+  .submenu.show {
+    max-height: 500px; 
+    padding-top: 5px;
+  }
+  
+  /* Submenu links */
+  .submenu .nav-link {
+    font-size: 0.9rem;
+    color: #ddd;
+  }
+  
+  .submenu .nav-link:hover {
+    color: #fff;
+    background: #fdf90d;
+    border-radius: 5px;
+  }
+  
+
+  .footer {
+    font-size: 0.9rem;
+    z-index: 1030; 
+  }
+  
+  .footer a:hover {
+    color: #fde784; 
+    transform: scale(1.1);
+    transition: all 0.2s ease-in-out;
+  }
+  

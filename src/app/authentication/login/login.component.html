@@ -1,6 +1,100 @@
-<div class="min-h-screen bg-gradient-to-t from-indigo-500 via-sky-500 to-emerald-200 flex items-center justify-center">
-  <div class="max-w-md bg-white p-8 rounded-lg shadow-lg w-full">
-    <h3 class="text-2xl font-semibold text-center text-gray-800 mb-6">Login</h3>
+<section class="vh-100 d-flex align-items-center" style="background-color: hsl(0, 0%, 96%)">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card shadow-lg">
+          <div class="card-body py-5 px-md-5">
+            <h3 class="mb-6">Login</h3>
+            <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+              <!-- 2 column grid layout with text inputs for the first and last names -->
+              <!-- <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="form-outline">
+                    <input type="text" id="form3Example1" class="form-control" />
+                    <label class="form-label" for="form3Example1">First name</label>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="form-outline">
+                    <input type="text" id="form3Example2" class="form-control" />
+                    <label class="form-label" for="form3Example2">Last name</label>
+                  </div>
+                </div>
+              </div> -->
+
+              <!-- Email input -->
+              <div class="form-outline mb-4">
+                <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" class="text-danger text-sm">
+                  User Name is required
+                </div>
+                <input  type="text"
+                placeholder="Username"
+                formControlName="username" class="form-control" />
+                <label class="form-label" for="form3Example3">User Name</label>
+                
+              </div>
+
+              <!-- Password input -->
+              <div class="form-outline mb-4">
+                <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="text-danger text-sm">
+                  Password is required
+                </div>
+                <input     type="password"
+                placeholder="Password"
+                formControlName="password" class="form-control" />
+                <label class="form-label" for="form3Example4">Password</label>
+               
+              </div>
+
+              <!-- Checkbox -->
+              <!-- <div class="form-check d-flex justify-content-center mb-4">
+                <input class="form-check-input me-2" type="checkbox" value="" id="form2Example33" checked />
+                <label class="form-check-label" for="form2Example33">
+                  Subscribe to our newsletter
+                </label>
+              </div> -->
+
+              <!-- Submit button -->
+              <button type="submit" class="btn btn-primary btn-block mb-4 w-100"
+             
+              [disabled]="loginForm.invalid">
+              Login
+              </button>
+              <!-- <button type="submit" class="btn btn-primary btn-block mb-4 w-100"
+             
+              [disabled]="loginForm.invalid">
+                Sign up
+              </button> -->
+
+              <!-- Register buttons -->
+              <!-- <div class="text-center">
+                <p>or sign up with:</p>
+                <button type="button" class="btn btn-link btn-floating mx-1">
+                  <i class="fab fa-facebook-f"></i>
+                </button>
+                <button type="button" class="btn btn-link btn-floating mx-1">
+                  <i class="fab fa-google"></i>
+                </button>
+                <button type="button" class="btn btn-link btn-floating mx-1">
+                  <i class="fab fa-twitter"></i>
+                </button>
+                <button type="button" class="btn btn-link btn-floating mx-1">
+                  <i class="fab fa-github"></i>
+                </button>
+              </div> -->
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- <div class="contener bg-light flex items-center justify-center">
+  <div class="card bg-white p-8 rounded-lg shadow-lg w-full">
+    <h3 class="mb-6">Login</h3>
     <form  [formGroup]="loginForm" (ngSubmit)="onLogin()">
       <input
         type="text"
@@ -32,32 +126,7 @@
     </form>
     
   
-    <!-- <form #loginForm="ngForm" (ngSubmit)="login()">
-      <input
-        type="text"
-        placeholder="Username"
-        [(ngModel)]="username"
-        name="username"
-        required
-        class="w-full px-4 py-2 border border-gray-300 rounded-md mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-
-      <input
-        type="password"
-        placeholder="Password"
-        [(ngModel)]="password"
-        name="password"
-        required
-        class="w-full px-4 py-2 border border-gray-300 rounded-md mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-
-      <button
-      type="submit"
-        [disabled]="loginForm.invalid"
-        class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300" 
-      >
-        Login
-      </button>
-    </form> -->
   </div>
-</div>
+</div> -->
+
+

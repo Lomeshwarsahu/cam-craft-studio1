@@ -40,10 +40,13 @@ import { provideRouter, withHashLocation } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { BrowserAnimationsModule, provideAnimations, provideNoopAnimations } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import '@angular/localize/init';
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    importProvidersFrom(BrowserModule,BrowserAnimationsModule),
+    importProvidersFrom(BrowserModule,BrowserAnimationsModule,NgbModule),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(),
